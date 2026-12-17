@@ -1,0 +1,20 @@
+DAFTAR VERSI LIBRARY & LINGKUNGAN EKSEKUSI
+Mini Project UAS — Big Data
+Kelompok 9 · Kelas U1
+
+Lingkungan Eksekusi (Google Colab):
+- Platform        : Linux-6.6.159+-x86_64-with-glibc2.39
+- CPU / RAM       : 2 vCPU / 12.67 GB RAM
+
+Versi Utama (Wajib):
+- Python          : 3.13.18
+- PySpark / Spark : 4.0.5 (ANSI mode: true, driver memory: 8g, shuffle partitions: 8)
+- Java            : OpenJDK 17 (paket Ubuntu: openjdk-17-jdk-headless, JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64)
+
+Library Pendukung yang Digunakan di Notebook:
+- pandas          : 2.2.3
+- scikit-learn    : 1.6.1
+- numpy, matplotlib, seaborn (paket bawaan runtime Google Colab)
+
+Catatan:
+- File BD2026_U1_Kel09_UAS_Kode.ipynb sudah dijalankan lengkap dari awal sampai akhir (11/11 sel kode memiliki output tersimpan).

@@ -1,0 +1,18 @@
+# Data mentah & lake besar (diunduh otomatis oleh notebook di Colab)
+data/
+lake/
+*.csv
+*.parquet
+*.zip
+!uas_outputs.zip
+!BD2026_U1_Kel09_UAS_Kode.zip
+
+# Temporary / OS files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.pptx
+Analisis Pola Kriminalitas & Prediksi Arrest Chicago.pptx
+Analisis Pola Kriminalitas & Prediksi Arrest Chicago.pdf

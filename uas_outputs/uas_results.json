@@ -1,0 +1,443 @@
+{
+  "env": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_cores": 2,
+    "ram_gb": 12.67,
+    "python_version": "3.13.18",
+    "pyspark_version": "4.0.5",
+    "spark_version": "4.0.5",
+    "pandas_version": "2.2.3",
+    "sklearn_version": "1.6.1",
+    "java_version": "[0.001s][warning][os,container] Cgroup memory controller path at '/sys/fs/cgroup' seems to have moved to '/../../jupyter-children', detected limits won't be accurate",
+    "ansi_mode": "true",
+    "driver_memory": "8g",
+    "shuffle_partitions": "8"
+  },
+  "acquisition": {
+    "csv_size_mb": 1825.62,
+    "csv_size_gb": 1.7828,
+    "num_columns": 22,
+    "columns": [
+      "ID",
+      "Case Number",
+      "Date",
+      "Block",
+      "IUCR",
+      "Primary Type",
+      "Description",
+      "Location Description",
+      "Arrest",
+      "Domestic",
+      "Beat",
+      "District",
+      "Ward",
+      "Community Area",
+      "FBI Code",
+      "X Coordinate",
+      "Y Coordinate",
+      "Year",
+      "Updated On",
+      "Latitude",
+      "Longitude",
+      "Location"
+    ]
+  },
+  "bronze": {
+    "rows": 8104658,
+    "columns": 22,
+    "write_time_s": 138.12,
+    "parquet_size_mb": 553.95,
+    "storage_saving_pct": 69.66
+  },
+  "profiling": {
+    "completeness_pct": {
+      "ID": 100.0,
+      "Case Number": 100.0,
+      "Date": 100.0,
+      "Block": 100.0,
+      "IUCR": 100.0,
+      "Primary Type": 100.0,
+      "Description": 100.0,
+      "Location Description": 99.8364,
+      "Arrest": 100.0,
+      "Domestic": 100.0,
+      "Beat": 100.0,
+      "District": 99.9994,
+      "Ward": 92.4139,
+      "Community Area": 92.4308,
+      "FBI Code": 100.0,
+      "X Coordinate": 98.8939,
+      "Y Coordinate": 98.8939,
+      "Year": 100.0,
+      "Updated On": 100.0,
+      "Latitude": 98.8939,
+      "Longitude": 98.8939,
+      "Location": 98.8939
+    },
+    "validity": {
+      "date_valid": 8104658,
+      "year_valid": 8104658,
+      "arrest_valid": 8104658,
+      "coord_valid": 8014867
+    },
+    "unique_ids": 8104658,
+    "target_distribution": {
+      "false": 6029243,
+      "true": 2075415
+    }
+  },
+  "quality": {
+    "bronze_rows": 8104658,
+    "quarantine_rows": 89791,
+    "silver_rows": 8014867,
+    "gold_rows": 8014867,
+    "quarantine_reasons": [
+      {
+        "alasan_karantina": "Koordinat kosong atau di luar wilayah Chicago",
+        "count": 89791
+      }
+    ],
+    "clean_to_gold_time_s": 408.07
+  },
+  "split_and_fe": {
+    "train_rows": 6411549,
+    "test_rows": 1603318,
+    "num_features": 292,
+    "w0": 0.6724,
+    "w1": 1.9503,
+    "fe_fit_transform_time_s": 246.33
+  },
+  "tuning": [
+    {
+      "model": "LogisticRegression",
+      "grid_size": 2,
+      "tuning_time_s": 255.83,
+      "best_val_auc": 0.8775,
+      "best_params": {
+        "maxIter": 20,
+        "regParam": 0.01,
+        "elasticNetParam": 0.0,
+        "weightCol": "classWeight"
+      }
+    },
+    {
+      "model": "DecisionTree",
+      "grid_size": 2,
+      "tuning_time_s": 1009.25,
+      "best_val_auc": 0.554,
+      "best_params": {
+        "maxDepth": 8,
+        "minInstancesPerNode": 200,
+        "weightCol": "classWeight"
+      }
+    },
+    {
+      "model": "RandomForest",
+      "grid_size": 2,
+      "tuning_time_s": 914.37,
+      "best_val_auc": 0.835,
+      "best_params": {
+        "numTrees": 10,
+        "maxDepth": 5,
+        "subsamplingRate": 0.5,
+        "weightCol": "classWeight"
+      }
+    }
+  ],
+  "evaluation": [
+    {
+      "model": "LogisticRegression",
+      "accuracy": 0.8348,
+      "weighted_precision": 0.8356,
+      "weighted_recall": 0.8348,
+      "weighted_f1": 0.8352,
+      "precision_cls1": 0.6757,
+      "recall_cls1": 0.6851,
+      "f1_cls1": 0.6804,
+      "auc_roc": 0.877,
+      "pr_auc": 0.8019,
+      "inference_time_s": 76.51,
+      "tn": 1056702,
+      "fp": 135283,
+      "fn": 129517,
+      "tp": 281816
+    },
+    {
+      "model": "DecisionTree",
+      "accuracy": 0.8555,
+      "weighted_precision": 0.8502,
+      "weighted_recall": 0.8555,
+      "weighted_f1": 0.849,
+      "precision_cls1": 0.782,
+      "recall_cls1": 0.6057,
+      "f1_cls1": 0.6826,
+      "auc_roc": 0.5554,
+      "pr_auc": 0.6061,
+      "inference_time_s": 10.18,
+      "tn": 1122521,
+      "fp": 69464,
+      "fn": 162194,
+      "tp": 249139
+    },
+    {
+      "model": "RandomForest",
+      "accuracy": 0.8299,
+      "weighted_precision": 0.8252,
+      "weighted_recall": 0.8299,
+      "weighted_f1": 0.8269,
+      "precision_cls1": 0.6871,
+      "recall_cls1": 0.6191,
+      "f1_cls1": 0.6513,
+      "auc_roc": 0.8352,
+      "pr_auc": 0.7127,
+      "inference_time_s": 9.52,
+      "tn": 1076016,
+      "fp": 115969,
+      "fn": 156694,
+      "tp": 254639
+    }
+  ],
+  "best_model": "DecisionTree",
+  "feature_importance_model": "DecisionTree",
+  "top_features": [
+    {
+      "feature": "Primary_Type_clean_ohe_NARCOTICS",
+      "importance": 0.57083
+    },
+    {
+      "feature": "Primary_Type_clean_ohe_CRIMINAL TRESPASS",
+      "importance": 0.10657
+    },
+    {
+      "feature": "FBI_Code_clean_ohe_15",
+      "importance": 0.07337
+    },
+    {
+      "feature": "FBI_Code_clean_ohe_16",
+      "importance": 0.07264
+    },
+    {
+      "feature": "FBI_Code_clean_ohe_24",
+      "importance": 0.04794
+    },
+    {
+      "feature": "Location_Desc_clean_ohe_DEPARTMENT STORE",
+      "importance": 0.04092
+    },
+    {
+      "feature": "Primary_Type_clean_ohe_BATTERY",
+      "importance": 0.03693
+    },
+    {
+      "feature": "Location_Desc_clean_ohe_GROCERY FOOD STORE",
+      "importance": 0.03569
+    },
+    {
+      "feature": "Year_num_imp",
+      "importance": 0.00588
+    },
+    {
+      "feature": "Primary_Type_clean_ohe_THEFT",
+      "importance": 0.00297
+    },
+    {
+      "feature": "Location_Desc_clean_ohe_RESIDENCE",
+      "importance": 0.00195
+    },
+    {
+      "feature": "Community_Area_num_imp",
+      "importance": 0.0015
+    },
+    {
+      "feature": "Location_Desc_clean_ohe_APARTMENT",
+      "importance": 0.00111
+    },
+    {
+      "feature": "Location_Desc_clean_ohe_ALLEY",
+      "importance": 0.00076
+    },
+    {
+      "feature": "Location_Desc_clean_ohe_STREET",
+      "importance": 0.00057
+    }
+  ],
+  "error_analysis_top12": [
+    {
+      "Primary_Type_clean": "BATTERY",
+      "err_type": "FN",
+      "count": 51879
+    },
+    {
+      "Primary_Type_clean": "BATTERY",
+      "err_type": "FP",
+      "count": 32873
+    },
+    {
+      "Primary_Type_clean": "ASSAULT",
+      "err_type": "FN",
+      "count": 21567
+    },
+    {
+      "Primary_Type_clean": "THEFT",
+      "err_type": "FN",
+      "count": 19503
+    },
+    {
+      "Primary_Type_clean": "OTHER OFFENSE",
+      "err_type": "FN",
+      "count": 17714
+    },
+    {
+      "Primary_Type_clean": "CRIMINAL DAMAGE",
+      "err_type": "FN",
+      "count": 12036
+    },
+    {
+      "Primary_Type_clean": "CRIMINAL TRESPASS",
+      "err_type": "FP",
+      "count": 12007
+    },
+    {
+      "Primary_Type_clean": "THEFT",
+      "err_type": "FP",
+      "count": 11712
+    },
+    {
+      "Primary_Type_clean": "DECEPTIVE PRACTICE",
+      "err_type": "FN",
+      "count": 9178
+    },
+    {
+      "Primary_Type_clean": "MOTOR VEHICLE THEFT",
+      "err_type": "FN",
+      "count": 6317
+    },
+    {
+      "Primary_Type_clean": "WEAPONS VIOLATION",
+      "err_type": "FP",
+      "count": 5974
+    },
+    {
+      "Primary_Type_clean": "ROBBERY",
+      "err_type": "FN",
+      "count": 5487
+    }
+  ],
+  "bench_scalability": [
+    {
+      "fraction_pct": 10,
+      "rows": 640489,
+      "mean_s": 29.951,
+      "std_s": 2.784,
+      "runs_s": [
+        32.397,
+        26.921,
+        30.535
+      ],
+      "throughput_rows_per_s": 21384.6
+    },
+    {
+      "fraction_pct": 25,
+      "rows": 1604526,
+      "mean_s": 36.865,
+      "std_s": 1.27,
+      "runs_s": [
+        37.517,
+        37.676,
+        35.401
+      ],
+      "throughput_rows_per_s": 43524.4
+    },
+    {
+      "fraction_pct": 50,
+      "rows": 3206164,
+      "mean_s": 49.171,
+      "std_s": 1.22,
+      "runs_s": [
+        49.641,
+        47.786,
+        50.086
+      ],
+      "throughput_rows_per_s": 65204.4
+    },
+    {
+      "fraction_pct": 100,
+      "rows": 6411549,
+      "mean_s": 73.694,
+      "std_s": 2.983,
+      "runs_s": [
+        77.123,
+        71.693,
+        72.266
+      ],
+      "throughput_rows_per_s": 87002.3
+    }
+  ],
+  "bench_format": {
+    "records": [
+      {
+        "format": "CSV (Mentah)",
+        "size_mb": 1825.62,
+        "mean_s": 6.046,
+        "std_s": 1.102,
+        "runs_s": [
+          5.236,
+          5.602,
+          7.301
+        ]
+      },
+      {
+        "format": "Parquet (Bronze)",
+        "size_mb": 553.95,
+        "mean_s": 0.367,
+        "std_s": 0.145,
+        "runs_s": [
+          0.513,
+          0.365,
+          0.222
+        ]
+      }
+    ],
+    "speedup_parquet_vs_csv": 16.47
+  },
+  "bench_engine": [
+    {
+      "fraction_pct": 1,
+      "rows": 80787,
+      "pandas_mean_s": 0.983,
+      "pandas_std_s": 0.203,
+      "pandas_runs_s": [
+        1.216,
+        0.842,
+        0.892
+      ],
+      "spark_mean_s": 9.704,
+      "spark_std_s": 2.029,
+      "spark_runs_s": [
+        11.594,
+        9.958,
+        7.56
+      ],
+      "speedup_spark_vs_pandas": 0.1
+    },
+    {
+      "fraction_pct": 10,
+      "rows": 801876,
+      "pandas_mean_s": 6.745,
+      "pandas_std_s": 0.398,
+      "pandas_runs_s": [
+        6.764,
+        6.338,
+        7.133
+      ],
+      "spark_mean_s": 34.139,
+      "spark_std_s": 2.493,
+      "spark_runs_s": [
+        36.944,
+        33.299,
+        32.175
+      ],
+      "speedup_spark_vs_pandas": 0.2
+    }
+  ]
+}

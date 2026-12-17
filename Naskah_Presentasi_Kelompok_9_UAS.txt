@@ -1,0 +1,68 @@
+NASKAH PRESENTASI MINI PROJECT UAS — BIG DATA (2032TI036)
+Kelompok 9 · Kelas U1
+Judul: Kriminalitas & Prediksi Arrest Chicago — Pipeline Medallion PySpark 4.0.5 & Komparasi Model Spark MLlib
+Target Durasi: ±9–10 Menit (15 Slide · Langsung ke Inti Hasil)
+
+Pembagian Pembicara:
+1. Khasfil Aziz Maulana (240705055) — Slide 1 s.d. 5 (±3 menit 20 detik)
+2. Muhammad Ilham Mauridha (240705094) — Slide 6 s.d. 10 (±3 menit 20 detik)
+3. Syahri Ramadhan (240705090) — Slide 11 s.d. 15 (±3 menit 20 detik)
+
+====================================================================
+1. KHASFIL AZIZ MAULANA (240705055) — SLIDE 1 s.d. 5
+====================================================================
+
+[Slide 1 — Judul]
+Assalamu'alaikum warahmatullahi wabarakatuh. Selamat siang Pak Dr. Muhammad Chaidir dan teman-teman. Kami dari Kelompok 9 Kelas U1—saya Khasfil Aziz Maulana bersama Muhammad Ilham Mauridha dan Syahri Ramadhan—akan memaparkan inti hasil Mini Project UAS Big Data kami tentang Kriminalitas dan Prediksi Arrest di Kota Chicago menggunakan Pipeline Medallion PySpark 4.0.5 dan Spark MLlib.
+
+[Slide 2 — Skala & Karakteristik 5V Data]
+Dataset yang kami olah 100% data nyata Chicago Crimes 2001–2024: volumenya mencapai 8.104.658 baris dan 22 kolom, atau 1.825,62 MB CSV yang menyusut 69,66% menjadi 553,95 MB dalam format Parquet. Secara Variety mencakup timestamp, teks kategori, kode distrik, koordinat spasial, dan label biner, serta tantangan Veracity berupa 89.642 koordinat null, 614.831 Ward null, dan 149 outlier.
+
+[Slide 3 — Celah Riset & Tujuan Eksperimen]
+Dari studi terdahulu tahun 2022–2025, ada dua celah utama: riset berbasis Python single-node hanya mengolah subset kecil, sedangkan optimasi Spark sebelumnya belum menggabungkan tata kelola kualitas data berjenjang. Karena itu, UAS ini fokus pada tiga tujuan: membangun pipeline Medallion reproducible di PySpark 4.0.5, membandingkan 3 algoritma MLlib dengan classWeight, dan menjalankan benchmark kinerja dengan 3 kali pengulangan.
+
+[Slide 4 — Arsitektur Pipeline Medallion]
+Pada arsitektur pipeline kami, CSV mentah masuk ke Bronze Parquet, melewati profiling dan pembersihan berbasis ANSI try_cast, lalu data invalid dipisahkan ke Quarantine. Prinsip anti-leakage kami jaga ketat: split 80:20 dengan seed 42 dijalankan SEBELUM fitting StringIndexer, OneHotEncoder, Imputer, StandardScaler, maupun penghitungan classWeight.
+
+[Slide 5 — Kualitas Data & Durasi Eksekusi]
+Hasilnya, dari 8,10 juta baris di Bronze, 89.791 baris atau 1,11% masuk Quarantine karena koordinat null atau outlier, dan 8.014.867 baris atau 98,89% lolos bersih ke Silver dan Gold ML—menjadi 6,41 juta baris latih dan 1,60 juta baris uji dengan 292 fitur vektor. Total waktu pemrosesan pipeline tercatat 792,52 detik. Selanjutnya bagian EDA dan pemodelan akan dijelaskan oleh Ilham.
+
+
+====================================================================
+2. MUHAMMAD ILHAM MAURIDHA (240705094) — SLIDE 6 s.d. 10
+====================================================================
+
+[Slide 6 — Pola Kriminalitas & Arrest Rate]
+Terima kasih Khasfil. Dari hasil EDA agregasi Spark di Slide 6, tingkat penangkapan antarjenis kejahatan sangat timpang: NARCOTICS mencapai 99,35%, sementara kasus terbanyak seperti THEFT hanya 10,9% dan BURGLARY 5,71%. Secara historis sejak puncak tahun 2005 hingga 2021–2024, arrest rate turun dari 31,06% menjadi 11,69%.
+
+[Slide 7 — Strategi Tuning & Imbalance]
+Untuk menangani ketimpangan kelas 74,39% False dan 25,61% True, kami menerapkan pembobotan otomatis classWeight dengan w0 sebesar 0,6724 dan w1 sebesar 1,9503, lalu melakukan tuning lewat TrainValidationSplit. LogisticRegression selesai paling cepat dalam 255,83 detik dengan Val AUC 0,8775, RandomForest 914,37 detik dengan Val AUC 0,8350, dan DecisionTree 1.009,25 detik dengan Val AUC 0,5540.
+
+[Slide 8 — Evaluasi 3 Model pada 1,60 Juta Uji]
+Pada evaluasi 1,60 juta data uji di Slide 8 terlihat perbedaan kekuatan tiap model: DecisionTree unggul di Accuracy 85,55%, Weighted F1 0,8490, dan Precision kelas 1 sebesar 0,7820. Sebaliknya LogisticRegression unggul di pemeringkatan probabilitas dengan AUC-ROC 0,8770, PR-AUC 0,8019, dan Recall kelas 1 sebesar 68,51%, sedangkan RandomForest tercepat saat inferensi di 9,52 detik.
+
+[Slide 9 — Confusion Matrix & Kurva ROC]
+Melalui Confusion Matrix dan Kurva ROC di Slide 9, DecisionTree mencatat False Positive paling rendah yaitu 69.464 kasus, sementara LogisticRegression menangkap True Positive terbanyak yaitu 281.816 kasus dan membentuk kurva ROC paling tinggi dan mulus di angka 0,8770.
+
+[Slide 10 — Feature Importance & Analisis Error]
+Pada interpretasi fitur DecisionTree di Slide 10, fitur NARCOTICS mendominasi dengan skor 0,5708, diikuti CRIMINAL TRESPASS 0,1066, FBI Code 15 sebesar 0,0734, FBI Code 16 sebesar 0,0726, FBI Code 24 sebesar 0,0479, dan lokasi DEPARTMENT STORE 0,0409. Error terbanyak masih muncul pada BATTERY, ASSAULT, dan THEFT karena penangkapannya bergantung pada kondisi di lapangan. Penerapan classWeight juga menaikkan Recall kelas 1 LogisticRegression dari 56,31% saat UTS menjadi 68,51% saat UAS. Selanjutnya benchmark kinerja akan dipaparkan oleh Syahri.
+
+
+====================================================================
+3. SYAHRI RAMADHAN (240705090) — SLIDE 11 s.d. 15
+====================================================================
+
+[Slide 11 — Skalabilitas Data 10% hingga 100%]
+Terima kasih Ilham. Pada pengujian skalabilitas dengan 3 kali pengulangan di Slide 11, saat ukuran data ditingkatkan 10 kali lipat dari 10% (0,64 juta baris) ke 100% (6,41 juta baris), waktu eksekusi hanya naik 2,46 kali lipat—dari 29,95 detik menjadi 73,69 detik—dengan throughput puncak mencapai 87.002 baris per detik. Ini membuktikan penskalaan sub-linear PySpark.
+
+[Slide 12 — Komparasi Parquet & Engine Spark]
+Di Slide 12 sebelah kiri, format Parquet menghemat ruang simpan 69,66% dan mempercepat pembacaan plus count hingga 16,47 kali lipat dibanding CSV, yaitu 0,367 detik berbanding 6,046 detik. Di sebelah kanan, pada sampel kecil 1%, Pandas unggul 9,9 kali lebih cepat dari PySpark karena Spark menanggung overhead JVM dan scheduling; namun saat data naik ke 10%, jarak kecepatannya menyempit hampir separuh menjadi 5,1 kali.
+
+[Slide 13 — Pembahasan Kritis & Trade-off]
+Berdasarkan seluruh eksperimen, terdapat trade-off yang jelas: DecisionTree cocok untuk keputusan klasifikasi cepat dengan Weighted F1 tinggi, sedangkan LogisticRegression terbaik untuk pemeringkatan probabilitas risiko. Dari sisi engine, Pandas unggul pada data kecil yang muat di RAM, sementara PySpark stabil memproses penuh 8,10 juta baris tanpa error kehabisan memori.
+
+[Slide 14 — Keterbatasan & Arah Pengembangan]
+Kami juga mencatat keterbatasan eksperimen, yaitu lingkungan eksekusi single-node local[*] di Google Colab dengan 2 vCPU dan 12,67 GB RAM—yang menyebabkan Gradient Boosted Trees melebihi memori di 6,41 juta baris—serta penggunaan randomSplit. Ke depan, penelitian ini dapat dikembangkan memakai temporal split (latih 2001–2021, uji 2022–2024) dan partisi Parquet berdasarkan Year.
+
+[Slide 15 — Penutup]
+Sebagai penutup: pipeline Medallion PySpark 4.0.5 berhasil menghasilkan 8,01 juta data Gold ML yang bersih tanpa leakage; LogisticRegression mencapai AUC-ROC 0,8770 dan DecisionTree mencapai Weighted F1 0,8490; serta penyimpanan Parquet memberi speedup 16,47 kali dengan scaling sub-linear 2,46 kali. Sekian presentasi dari Kelompok 9, terima kasih. Wassalamu'alaikum warahmatullahi wabarakatuh.
